@@ -101,9 +101,36 @@
   .list b { font-weight: 700; display: block; }
 
   /* booking form (modal) */
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
   .full { grid-column: 1 / -1; }
-  label { display: grid; gap: 8px; font-size: 12px; line-height: 1.2; }
+  label, .field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.2; }
+  .hint { position: absolute; right: 0; top: 0; color: var(--muted); }
+
+  /* date picker: quick chips for the nearest open days + a calendar popover */
+  .dp { position: relative; }
+  .dp input { position: absolute; left: 0; top: 0; width: 100%; height: 48px; opacity: 0; pointer-events: none; }
+  .dp-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .chip { height: 56px; padding: 0 8px; border: 1px solid var(--hair); background: var(--cream); color: var(--ink); font: 500 14px/1.2 var(--sans); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transition: background-color .25s ease-out, color .25s ease-out, border-color .25s ease-out; }
+  .chip small { font-size: 11px; font-weight: 400; color: var(--muted); transition: color .25s ease-out; }
+  .chip:hover { border-color: var(--ink); }
+  .chip:focus-visible { outline: none; border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .chip[aria-pressed="true"] small { color: var(--cream); }
+  .dp:has(input:user-invalid) .chip { border-color: var(--amber); }
+  .dp-cal { position: absolute; right: 0; top: calc(100% + 8px); z-index: 6; width: 312px; max-width: 100%; padding: 16px; background: var(--cream); border: 1px solid var(--ink); box-shadow: rgba(0,0,0,.02) 0 0 6px 0, rgba(0,0,0,.08) 0 2px 4px 0; }
+  .dp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font: 400 18px/1.33 var(--display); }
+  .dp-nav { width: 32px; height: 32px; border: 1px solid var(--hair); background: none; color: var(--ink); cursor: pointer; font-size: 14px; }
+  .dp-nav:hover:not(:disabled) { border-color: var(--ink); }
+  .dp-nav:disabled { opacity: .3; cursor: default; }
+  .dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .dp-grid .wd { font-size: 11px; color: var(--muted); padding: 4px 0 8px; }
+  .dp-day { height: 40px; border: 1px solid transparent; background: none; color: var(--ink); font: 400 14px/1 var(--sans); cursor: pointer; }
+  .dp-day:hover:not(:disabled) { border-color: var(--ink); }
+  .dp-day:focus-visible { outline: none; border-color: var(--ink); }
+  .dp-day.today { border-color: var(--hair); }
+  .dp-day[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .dp-day:disabled { color: var(--hair); cursor: default; }
+  .dp-note { margin-top: 10px; font-size: 11px; color: var(--muted); }
   input, select, textarea { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 0; background: var(--cream); color: var(--ink); font: 400 14px/1.5 var(--sans); appearance: none; -webkit-appearance: none; }
   /* custom dropdown (built in JS over a hidden native select) */
   .dd { position: relative; }
@@ -118,6 +145,11 @@
   .dd-list li { position: relative; padding: 11px 16px 11px 32px; font-size: 14px; line-height: 1.5; cursor: pointer; }
   .dd-list li:hover, .dd-list li:focus { outline: none; background: var(--oat); }
   .dd-list li[aria-selected="true"]::before { content: ""; position: absolute; left: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--ink); }
+  /* multi-select: square checkboxes and a "Готово" footer */
+  .dd-list.multi li::before { content: ""; position: absolute; left: 12px; top: 50%; width: 10px; height: 10px; margin-top: -6px; border: 1px solid var(--ink); background: none; }
+  .dd-list.multi li[aria-selected="true"]::before { left: 12px; width: 10px; height: 10px; margin-top: -6px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%23fffef2' stroke-width='1.5'%3E%3Cpath d='M2 5l2 2 4-4'/%3E%3C/svg%3E") center no-repeat; }
+  .dd-done { position: sticky; bottom: -4px; margin: 4px 0 -4px; padding: 8px 16px; background: var(--cream); border-top: 1px solid var(--hair); }
+  .dd-done .btn { width: 100%; height: 40px; padding: 0 16px; }
   textarea { height: 110px; padding: 13px 16px; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
   input:user-invalid, select:user-invalid { border-color: var(--amber); }
@@ -159,7 +191,8 @@
     .wordmark { font-size: 18px; letter-spacing: .24em; padding-left: 0; }
     dialog { padding: 48px 20px 24px; }
     .hero-copy { padding-bottom: 48px; }
-    .tiles, form { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr; }
+    form { grid-template-columns: minmax(0, 1fr); }
     .sec-head { display: block; }
     .sec-head p { margin-top: 10px; }
     form .btn { width: 100%; }
@@ -177,6 +210,8 @@
     dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
     /* 16px stops iOS from zooming into fields on focus */
     input, select, textarea, .dd-btn, .dd-list li { font-size: 16px; }
+    .dp-chips { grid-template-columns: repeat(3, 1fr); }
+    .dp-cal { left: 0; right: 0; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -317,10 +352,8 @@
       <form novalidate>
         <label>Ім'я<input name="name" required autocomplete="name"></label>
         <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380" pattern="[\d\s()+-]{10,}"></label>
-        <label>Марка та модель авто<input name="car" placeholder="Наприклад, Toyota Camry 2018"></label>
-        <label>Послуга
-          <select name="service" required>
-            <option value="">Оберіть послугу</option>
+        <label class="full">Послуги <span class="hint">можна обрати кілька</span>
+          <select name="service" multiple required data-placeholder="Оберіть послуги">
             <option>Комп'ютерна діагностика</option>
             <option>Заміна мастила та фільтрів</option>
             <option>Ремонт двигуна</option>
@@ -330,7 +363,15 @@
             <option>Інше / не знаю</option>
           </select>
         </label>
-        <label>Дата<input name="date" type="date" required></label>
+        <div class="full field">
+          <span>Дата</span>
+          <div class="dp">
+            <input name="date" type="date" required tabindex="-1" aria-label="Дата">
+            <div class="dp-chips"></div>
+            <div class="dp-cal" hidden></div>
+          </div>
+        </div>
+        <label>Марка та модель авто<input name="car" placeholder="Наприклад, Toyota Camry 2018"></label>
         <label>Час
           <select name="time" required>
             <option value="">Оберіть час</option>
@@ -385,7 +426,8 @@
   const modal = document.getElementById('booking-modal');
   const form = modal.querySelector('form');
   const success = modal.querySelector('.success');
-  form.date.min = new Date().toISOString().slice(0, 10);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // local date, not UTC
+  form.date.min = iso(new Date());
 
   // shortcut: form only shows a success message, nothing is sent; wire to backend/Telegram later
   form.addEventListener('submit', e => {
@@ -436,26 +478,39 @@
     list.className = 'dd-list';
     list.setAttribute('role', 'listbox');
     list.hidden = true;
-    const items = [...sel.options].filter(o => o.value).map(o => {
+    const multi = sel.multiple;
+    const placeholder = sel.dataset.placeholder || sel.options[0].text;
+    const opts = [...sel.options].filter(o => o.value);
+    const items = opts.map(o => {
       const li = document.createElement('li');
       li.setAttribute('role', 'option');
       li.tabIndex = -1;
       li.textContent = o.text;
-      li.addEventListener('click', () => pick(o.value));
+      li.addEventListener('click', () => pick(o));
       return li;
     });
     list.append(...items);
+    if (multi) {
+      list.classList.add('multi');
+      list.setAttribute('aria-multiselectable', 'true');
+      const done = document.createElement('li');
+      done.className = 'dd-done';
+      done.innerHTML = '<button class="btn btn-solid" type="button">Готово</button>';
+      done.firstChild.addEventListener('click', () => close(true));
+      list.append(done);
+    }
     wrap.append(sel, btn, list);
 
     const sync = () => {
-      btn.textContent = sel.selectedOptions[0]?.text || '';
-      btn.classList.toggle('placeholder', !sel.value);
-      items.forEach(li => li.setAttribute('aria-selected', li.textContent === sel.value));
+      const chosen = opts.filter(o => o.selected).map(o => o.text);
+      btn.textContent = chosen.join(', ') || placeholder;
+      btn.classList.toggle('placeholder', !chosen.length);
+      items.forEach((li, i) => li.setAttribute('aria-selected', opts[i].selected));
     };
     const open = () => {
       list.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
-      (items.find(li => li.textContent === sel.value) || items[0]).focus();
+      (items.find((li, i) => opts[i].selected) || items[0]).focus();
       if (motion) anime({ targets: list, opacity: [0, 1], translateY: [-6, 0], duration: 220, easing: 'easeOutCubic' });
     };
     const close = (refocus) => {
@@ -464,11 +519,12 @@
       btn.setAttribute('aria-expanded', 'false');
       if (refocus) btn.focus();
     };
-    const pick = (value) => {
-      sel.value = value;
+    const pick = (o) => {
+      if (multi) o.selected = !o.selected; // multi: toggle and keep the list open
+      else sel.value = o.value;
       sel.dispatchEvent(new Event('change', { bubbles: true }));
       sync();
-      close(true);
+      if (!multi) close(true);
     };
 
     btn.addEventListener('click', () => (list.hidden ? open() : close(true)));
@@ -479,7 +535,7 @@
       const i = items.indexOf(document.activeElement);
       if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); items[i]?.click(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) { e.preventDefault(); items[i].click(); }
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } // close the list, not the dialog
       else if (e.key === 'Tab') close(false);
     });
@@ -489,7 +545,135 @@
     sync();
     return { sync, close };
   });
-  const syncDropdowns = () => dropdowns.forEach(d => { d.sync(); d.close(false); });
+  const syncDropdowns = () => { dropdowns.forEach(d => { d.sync(); d.close(false); }); datePicker.sync(); };
+
+  // date picker: chips for the nearest open days (Sunday is closed) + a site-styled calendar for anything later
+  const datePicker = (() => {
+    const input = form.date;
+    const dp = input.closest('.dp');
+    const chipsBox = dp.querySelector('.dp-chips');
+    const cal = dp.querySelector('.dp-cal');
+    const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+    const MONTHS_GEN = ['січ.', 'лют.', 'бер.', 'квіт.', 'трав.', 'черв.', 'лип.', 'серп.', 'вер.', 'жовт.', 'лист.', 'груд.'];
+    const WD = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const MAX_DAYS = 60;
+    const isOpen = d => d.getDay() !== 0;
+    const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const short = d => `${WD[d.getDay()].toLowerCase()}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
+    let view; // first day of the month shown in the calendar
+
+    const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+    const maxDate = () => { const m = today(); m.setDate(m.getDate() + MAX_DAYS); return m; };
+    const selectable = d => d >= today() && d <= maxDate() && isOpen(d);
+
+    const set = value => {
+      input.value = value;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+    };
+
+    const renderChips = () => {
+      // today counts only until 17:00, the last useful booking hour
+      const start = today();
+      if (new Date().getHours() >= 17) start.setDate(start.getDate() + 1);
+      const days = [];
+      for (const d = new Date(start); days.length < 4; d.setDate(d.getDate() + 1)) if (isOpen(d)) days.push(new Date(d));
+      const t = today();
+      const label = d => {
+        const diff = Math.round((d - t) / 864e5);
+        return diff === 0 ? 'Сьогодні' : diff === 1 ? 'Завтра' : WD[d.getDay()];
+      };
+      chipsBox.innerHTML = '';
+      days.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.dataset.value = iso(d);
+        b.innerHTML = `${label(d)}<small>${d.getDate()} ${MONTHS_GEN[d.getMonth()]}</small>`;
+        b.addEventListener('click', () => { closeCal(); set(b.dataset.value); });
+        chipsBox.append(b);
+      });
+      const other = document.createElement('button');
+      other.type = 'button';
+      other.className = 'chip chip-other';
+      other.setAttribute('aria-haspopup', 'dialog');
+      other.addEventListener('click', () => (cal.hidden ? openCal() : closeCal()));
+      chipsBox.append(other);
+    };
+
+    const sync = () => {
+      const chips = [...chipsBox.querySelectorAll('.chip:not(.chip-other)')];
+      const other = chipsBox.querySelector('.chip-other');
+      const inChips = chips.some(c => c.dataset.value === input.value);
+      chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.value === input.value));
+      const custom = input.value && !inChips;
+      other.setAttribute('aria-pressed', !!custom);
+      other.innerHTML = custom ? `Інша дата<small>${short(parse(input.value))}</small>` : 'Інша дата<small>календар</small>';
+      if (!cal.hidden) renderCal();
+    };
+
+    const renderCal = () => {
+      const t = today();
+      const first = new Date(view);
+      const offset = (first.getDay() + 6) % 7; // Monday-first grid
+      const daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      const canPrev = view > new Date(t.getFullYear(), t.getMonth(), 1);
+      const canNext = new Date(first.getFullYear(), first.getMonth() + 1, 1) <= maxDate();
+      let html = `<div class="dp-head"><button type="button" class="dp-nav" data-step="-1" aria-label="Попередній місяць" ${canPrev ? '' : 'disabled'}>←</button>
+        <span>${MONTHS[first.getMonth()]} ${first.getFullYear()}</span>
+        <button type="button" class="dp-nav" data-step="1" aria-label="Наступний місяць" ${canNext ? '' : 'disabled'}>→</button></div><div class="dp-grid">`;
+      html += ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(w => `<span class="wd">${w}</span>`).join('');
+      html += '<span></span>'.repeat(offset);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(first.getFullYear(), first.getMonth(), day);
+        const v = iso(d);
+        html += `<button type="button" class="dp-day${+d === +t ? ' today' : ''}" data-value="${v}" aria-pressed="${v === input.value}" aria-label="${short(d)}" ${selectable(d) ? '' : 'disabled'}>${day}</button>`;
+      }
+      cal.innerHTML = html + '</div><p class="dp-note">Неділя вихідний. Запис до 60 днів наперед.</p>';
+    };
+
+    const openCal = () => {
+      const base = input.value ? parse(input.value) : today();
+      view = new Date(base.getFullYear(), base.getMonth(), 1);
+      cal.hidden = false;
+      renderCal();
+      chipsBox.querySelector('.chip-other').setAttribute('aria-expanded', 'true');
+      (cal.querySelector('.dp-day[aria-pressed="true"]') || cal.querySelector('.dp-day:not(:disabled)'))?.focus();
+      if (motion) anime({ targets: cal, opacity: [0, 1], translateY: [-6, 0], duration: 220, easing: 'easeOutCubic' });
+    };
+    const closeCal = (refocus) => {
+      if (cal.hidden) return;
+      cal.hidden = true;
+      const other = chipsBox.querySelector('.chip-other');
+      other.setAttribute('aria-expanded', 'false');
+      if (refocus) other.focus();
+    };
+
+    cal.addEventListener('click', e => {
+      const nav = e.target.closest('.dp-nav');
+      if (nav) { view.setMonth(view.getMonth() + Number(nav.dataset.step)); renderCal(); cal.querySelector(`.dp-nav[data-step="${nav.dataset.step}"]:not(:disabled)`)?.focus(); return; }
+      const day = e.target.closest('.dp-day');
+      if (day && !day.disabled) { set(day.dataset.value); closeCal(true); }
+    });
+    cal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCal(true); return; } // close the calendar, not the dialog
+      const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+      const cur = document.activeElement.closest?.('.dp-day');
+      if (!cur || !(e.key in moves)) return;
+      e.preventDefault();
+      const d = parse(cur.dataset.value);
+      d.setDate(d.getDate() + moves[e.key]);
+      if (d < today() || d > maxDate()) return;
+      if (d.getMonth() !== view.getMonth()) { view = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); }
+      cal.querySelector(`.dp-day[data-value="${iso(d)}"]`)?.focus();
+    });
+    // isConnected: month arrows re-render the calendar, so their click target is already detached by now
+    document.addEventListener('click', e => { if (e.target.isConnected && !dp.contains(e.target)) closeCal(false); });
+
+    renderChips();
+    sync();
+    return { sync: () => { renderChips(); closeCal(false); sync(); } };
+  })();
 
   // animations: quiet fades and slow image settles; skipped if anime.js failed to load or the user prefers reduced motion
   if (motion) {
