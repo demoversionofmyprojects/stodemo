@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СТО «Автомайстер» — ремонт і обслуговування авто</title>
+<meta name="description" content="СТО «Автомайстер» у Києві: діагностика, ремонт двигуна та ходової, заміна мастила, шиномонтаж. Онлайн-запис.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fffef2;
+    --oat: #f6f5e8;
+    --ink: #333333;
+    --black: #252525;
+    --muted: #666666;
+    --hair: #d6d5cc;
+    --amber: #945c26;
+    --display: "Tenor Sans", Optima, Candara, sans-serif;
+    --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font: 400 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+  h1, h2 { font: 400 31px/1.33 var(--display); }
+  .eyebrow { font-weight: 500; font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+  .muted { color: var(--muted); }
+  section { margin-bottom: 100px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; padding: 13px 24px 12px; border: 1px solid transparent; border-radius: 0; font: 500 14px/1.5 var(--sans); cursor: pointer; transition: background-color .25s ease-out, color .25s ease-out; }
+  .btn-solid { background: var(--ink); color: var(--cream); }
+  .btn-solid:hover { background: var(--black); }
+  .btn-line { border-color: var(--hair); color: var(--ink); background: transparent; }
+  .btn-line:hover { background: var(--ink); color: var(--cream); }
+  .btn-cream { border-color: var(--cream); color: var(--cream); background: transparent; }
+  .btn-cream:hover { background: var(--cream); color: var(--ink); }
+  .arrow { width: 18px; height: 10px; flex: none; }
+
+
+  /* header over hero */
+  /* hero fills the first screen */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; color: var(--cream); display: flex; flex-direction: column; background: var(--ink); overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgb(0,0,0)); }
+  header { position: relative; z-index: 2; }
+  .util { display: flex; justify-content: space-between; align-items: center; height: 64px; font-size: 12px; }
+  .wordmark { font: 400 24px/1 var(--display); letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }
+  .util-side { width: 220px; }
+  .util-side:last-child { text-align: right; }
+  .navrow { display: flex; justify-content: center; align-items: center; gap: 4px; height: 52px; border-top: 1px solid rgba(255,254,242,.25); border-bottom: 1px solid rgba(255,254,242,.25); }
+  .navrow a { font-weight: 500; font-size: 14px; padding: 0 17px; line-height: 51px; }
+  .navrow a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .book-float { position: fixed; top: 16px; right: 16px; z-index: 30; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s ease-out, transform .25s ease-out, visibility .25s, background-color .25s ease-out; }
+  .book-float.show { opacity: 1; visibility: visible; transform: none; }
+
+  /* booking modal */
+  dialog { margin: auto; width: min(680px, calc(100% - 32px)); max-height: calc(100% - 32px); border: 0; border-radius: 0; padding: 48px; background: var(--cream); color: var(--ink); box-shadow: rgba(0,0,0,.02) 0 0 6px 0, rgba(0,0,0,.08) 0 2px 4px 0; }
+  dialog::backdrop { background: rgba(51,51,51,.5); }
+  dialog h2 { margin-bottom: 8px; }
+  dialog .muted { margin-bottom: 28px; }
+  .close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; background: none; border: 0; cursor: pointer; color: var(--ink); font-size: 28px; line-height: 1; }
+  .close:hover { opacity: .6; }
+  .hero-copy { position: relative; z-index: 2; margin-top: auto; text-align: center; padding: 0 15px 80px; width: 100%; max-width: 640px; align-self: center; }
+  .hero-copy p { font-size: 14px; margin: 10px auto 28px; max-width: 460px; opacity: .9; }
+  .hero-copy .btn { width: 390px; max-width: 100%; }
+
+  /* oat band */
+  .band { background: var(--oat); padding: 56px 0; }
+  .band .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+  .band h3 { font: 500 14px/1.7 var(--sans); margin-bottom: 5px; }
+
+  /* services */
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 40px; }
+  .sec-head p { max-width: 420px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px 20px; }
+  .tile { display: flex; flex-direction: column; text-align: center; }
+  .tile .label { height: 24px; font-size: 11px; color: var(--amber); text-align: left; }
+  .tile .pic { aspect-ratio: 4 / 3; overflow: hidden; background: var(--oat); margin-bottom: 20px; }
+  .tile .pic img { transition: transform .8s ease-out; }
+  .tile:hover .pic img { transform: scale(1.03); }
+  .tile h3 { font: 700 14px/1.08 var(--sans); margin-bottom: 8px; }
+  .tile p { color: var(--muted); max-width: 320px; margin: 0 auto 10px; }
+  .tile .price { font-size: 16px; line-height: 1.2; margin-bottom: 18px; margin-top: auto; }
+  .tile .btn { width: 100%; }
+
+  /* edge bleed split */
+  .split { display: grid; grid-template-columns: minmax(0, 954fr) minmax(0, 486fr); align-items: center; gap: 0; }
+  .split .pic { aspect-ratio: 954 / 537; overflow: hidden; }
+  .split .copy { padding: 0 max(15px, calc((100vw - 1200px) / 2 + 15px)) 0 60px; }
+  .split.rev .pic { order: 2; }
+  .split.rev .copy { order: 1; padding: 0 60px 0 max(15px, calc((100vw - 1200px) / 2 + 15px)); }
+  .split h2 { margin-bottom: 14px; }
+  .split .copy > p { color: var(--muted); margin-bottom: 24px; }
+  .list { list-style: none; margin-bottom: 30px; border-top: 1px solid var(--hair); }
+  .list li { padding: 12px 0; border-bottom: 1px solid var(--hair); display: grid; grid-template-columns: 36px 1fr; }
+  .list li span { color: var(--muted); }
+  .list b { font-weight: 700; display: block; }
+
+  /* booking form (modal) */
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+  .full { grid-column: 1 / -1; }
+  label { display: grid; gap: 8px; font-size: 12px; line-height: 1.2; }
+  input, select, textarea { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 0; background: var(--cream); color: var(--ink); font: 400 14px/1.5 var(--sans); appearance: none; -webkit-appearance: none; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23333'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+  textarea { height: 110px; padding: 13px 16px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
+  input:user-invalid, select:user-invalid { border-color: var(--amber); }
+  .legal { font-size: 11px; line-height: 1.2; color: var(--muted); }
+  form .btn { justify-self: start; min-width: 240px; }
+  .success { display: none; border-top: 1px solid var(--hair); padding-top: 30px; }
+  .success.show { display: block; }
+  .success h2 { margin-bottom: 8px; }
+
+  /* contacts */
+  .contacts .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; border-top: 0; }
+  .contacts .list li { border-top: 1px solid var(--hair); }
+
+  /* footer */
+  footer { background: var(--black); color: var(--cream); padding: 80px 0 40px; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 80px; }
+  .cols h4 { font: 700 18px/1.5 var(--sans); padding-bottom: 15px; border-bottom: 1px solid var(--cream); margin-bottom: 15px; }
+  .cols li { list-style: none; padding-bottom: 8px; line-height: 1.2; }
+  .cols a:hover { text-decoration: underline; }
+  .foot-mark { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; font-size: 11px; opacity: .7; }
+  .foot-mark .wordmark { font-size: 20px; opacity: 1; }
+
+  .mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--cream); border-top: 1px solid var(--hair); transform: translateY(100%); transition: transform .3s ease-out; }
+  .mbar.show { transform: none; }
+
+  @media (max-width: 1000px) {
+    .navrow { display: none; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .split, .split.rev { grid-template-columns: 1fr; gap: 0; }
+    .split .copy, .split.rev .copy { order: 2; padding: 40px 15px 0; }
+    .split.rev .pic { order: 1; }
+    .band .wrap, .cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    h1, h2 { font-size: 25px; }
+    section { margin-bottom: 72px; }
+    .util-side:first-child { display: none; }
+    .util-side { width: auto; }
+    .wordmark { font-size: 18px; letter-spacing: .24em; padding-left: 0; }
+    dialog { padding: 48px 20px 24px; }
+    .hero-copy { padding-bottom: 48px; }
+    .tiles, form { grid-template-columns: 1fr; }
+    .sec-head { display: block; }
+    .sec-head p { margin-top: 10px; }
+    form .btn { width: 100%; }
+    .contacts .list { grid-template-columns: 1fr; }
+    .book-float { display: none; }
+    .mbar { display: grid; }
+    footer { padding-bottom: 100px; }
+    .tiles { gap: 48px; }
+    .tile .pic { aspect-ratio: 16 / 10; margin-bottom: 16px; }
+    .tile .label { height: auto; margin-bottom: 8px; }
+    .tile .label:empty { display: none; }
+    .band { padding: 40px 0; }
+    .band .wrap { gap: 24px 16px; }
+    .split .copy, .split.rev .copy { padding-top: 28px; }
+    dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+    /* 16px stops iOS from zooming into fields on focus */
+    input, select, textarea { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M13 1l4 4-4 4"/></symbol>
+</svg>
+
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=2400&q=80" alt="Механік оглядає двигун автомобіля в цеху СТО">
+  <header>
+    <div class="wrap util">
+      <a class="util-side" href="tel:+380671234567">+38 (067) 123-45-67</a>
+      <a class="wordmark" href="#">Автомайстер</a>
+      <div class="util-side"></div>
+    </div>
+    <nav class="navrow">
+      <a href="#services">Послуги та ціни</a>
+      <a href="#about">Про СТО</a>
+      <a href="#process">Як ми працюємо</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </header>
+  <div class="hero-copy">
+    <div class="eyebrow">Станція технічного обслуговування · Київ</div>
+    <h1>Ремонт і обслуговування автомобілів</h1>
+    <p>Діагностика, двигун, ходова, мастило та шиномонтаж. Ціну узгоджуємо до початку робіт, гарантія до 12 місяців.</p>
+    <button class="btn btn-cream" type="button" data-open-booking>Записатися на ремонт <svg class="arrow"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div><h3>12 років</h3><p>ремонтуємо авто на Оболоні</p></div>
+    <div><h3>6 підйомників</h3><p>можна приїхати в день звернення</p></div>
+    <div><h3>Фіксована ціна</h3><p>кошторис до початку робіт</p></div>
+    <div><h3>Гарантія до 12 місяців</h3><p>на роботи та запчастини</p></div>
+  </div>
+</div>
+
+<section id="services" style="margin-top:100px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Послуги та ціни</h2>
+      <p class="muted">Легкові авто та мікроавтобуси всіх марок. Остаточну вартість називаємо після діагностики, і без вашої згоди вона не змінюється.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <div class="label">Найчастіше замовляють</div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=75" alt="Моторний відсік автомобіля"></div>
+        <h3>Комп'ютерна діагностика</h3>
+        <p>Зчитування помилок, перевірка датчиків і електроніки, звіт з фото.</p>
+        <div class="price">від 400 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Комп'ютерна діагностика">Записатися</button>
+      </article>
+      <article class="tile">
+        <div class="label"></div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=75" alt="Заливання моторного мастила"></div>
+        <h3>Заміна мастила та фільтрів</h3>
+        <p>Моторне мастило, повітряний, салонний і паливний фільтри. Близько 30 хвилин.</p>
+        <div class="price">від 300 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Заміна мастила та фільтрів">Записатися</button>
+      </article>
+      <article class="tile">
+        <div class="label"></div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=75" alt="Механік працює ключем"></div>
+        <h3>Ремонт двигуна</h3>
+        <p>ГРМ, прокладки, свічки, ремені та ланцюги, капітальний ремонт.</p>
+        <div class="price">від 1 200 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Ремонт двигуна">Записатися</button>
+      </article>
+      <article class="tile">
+        <div class="label"></div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=900&q=75" alt="Механік біля автомобіля з відкритим капотом"></div>
+        <h3>Ходова та гальма</h3>
+        <p>Амортизатори, сайлентблоки, кульові опори, колодки та диски.</p>
+        <div class="price">від 500 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Ходова та гальма">Записатися</button>
+      </article>
+      <article class="tile">
+        <div class="label">Сезонна заміна шин</div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=900&q=75" alt="Зняття колеса гайковертом"></div>
+        <h3>Шиномонтаж і розвал-сходження</h3>
+        <p>Заміна та балансування шин, 3D розвал-сходження.</p>
+        <div class="price">від 600 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Шиномонтаж і розвал-сходження">Записатися</button>
+      </article>
+      <article class="tile">
+        <div class="label"></div>
+        <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1606577924006-27d39b132ae2?auto=format&fit=crop&w=900&q=75" alt="Автомобіль з відкритим капотом"></div>
+        <h3>Кондиціонер</h3>
+        <p>Заправка фреоном, пошук витоків, антибактеріальна обробка.</p>
+        <div class="price">від 800 ₴</div>
+        <button class="btn btn-solid" type="button" data-open-booking data-service="Кондиціонер">Записатися</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="about">
+  <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1900&q=75" alt="Цех СТО з підйомниками"></div>
+  <div class="copy">
+    <div class="eyebrow">Про СТО</div>
+    <h2>Показуємо, що зламалося, і не продаємо зайвого</h2>
+    <p>Перед ремонтом ви отримуєте кошторис і фото несправностей. Пояснюємо, що треба робити зараз, а що можна відкласти.</p>
+    <ul class="list">
+      <li><span>01</span><div><b>Фото та відео звіт</b><span>у Viber або Telegram</span></div></li>
+      <li><span>02</span><div><b>Оригінал або якісні аналоги</b><span>або ставимо ваші запчастини</span></div></li>
+      <li><span>03</span><div><b>Старі деталі віддаємо</b><span>щоб ви бачили, що замінили</span></div></li>
+    </ul>
+    <button class="btn btn-line" type="button" data-open-booking>Записатися <svg class="arrow"><use href="#arrow"/></svg></button>
+  </div>
+</section>
+
+<section class="split rev" id="process">
+  <div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1617886322168-72b886573c35?auto=format&fit=crop&w=1900&q=75" alt="Автомобілі в боксах СТО"></div>
+  <div class="copy">
+    <div class="eyebrow">Як ми працюємо</div>
+    <h2>Від заявки до готового авто</h2>
+    <p>Чотири кроки, без сюрпризів у рахунку.</p>
+    <ul class="list">
+      <li><span>01</span><div><b>Заявка</b><span>на сайті або телефоном</span></div></li>
+      <li><span>02</span><div><b>Дзвінок за 15 хвилин</b><span>підтверджуємо дату і час</span></div></li>
+      <li><span>03</span><div><b>Діагностика</b><span>знаходимо причину, узгоджуємо кошторис</span></div></li>
+      <li><span>04</span><div><b>Ремонт і гарантія</b><span>видаємо авто, деталі та гарантійний талон</span></div></li>
+    </ul>
+  </div>
+</section>
+
+
+<dialog id="booking-modal" aria-labelledby="modal-title">
+  <button class="close" type="button" aria-label="Закрити" data-close>×</button>
+  <h2 id="modal-title">Запис на СТО</h2>
+  <p class="muted">Залиште заявку, і ми передзвонимо протягом 15 хвилин, щоб підтвердити запис.</p>
+      <form novalidate>
+        <label>Ім'я<input name="name" required autocomplete="name"></label>
+        <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380" pattern="[\d\s()+-]{10,}"></label>
+        <label>Марка та модель авто<input name="car" placeholder="Наприклад, Toyota Camry 2018"></label>
+        <label>Послуга
+          <select name="service" required>
+            <option value="">Оберіть послугу</option>
+            <option>Комп'ютерна діагностика</option>
+            <option>Заміна мастила та фільтрів</option>
+            <option>Ремонт двигуна</option>
+            <option>Ходова та гальма</option>
+            <option>Шиномонтаж і розвал-сходження</option>
+            <option>Кондиціонер</option>
+            <option>Інше / не знаю</option>
+          </select>
+        </label>
+        <label>Дата<input name="date" type="date" required></label>
+        <label>Час
+          <select name="time" required>
+            <option value="">Оберіть час</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+            <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+          </select>
+        </label>
+        <label class="full">Опишіть проблему<textarea name="comment" placeholder="Наприклад: стукіт спереду справа на нерівностях"></textarea></label>
+        <button class="btn btn-solid" type="submit">Надіслати заявку <svg class="arrow"><use href="#arrow"/></svg></button>
+        <p class="legal full">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
+      </form>
+      <div class="success" role="status">
+        <h2>Дякуємо, заявку прийнято</h2>
+        <p class="muted">Ми передзвонимо вам протягом 15 хвилин, щоб підтвердити запис.</p>
+      </div>
+</dialog>
+
+<button class="btn btn-solid book-float" type="button" data-open-booking>Записатися</button>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="eyebrow">Контакти</div>
+    <h2>Приїжджайте на Оболонь</h2>
+    <ul class="list" style="margin-top:20px">
+      <li><span></span><div><b>Адреса</b><span>м. Київ, просп. Оболонський, 12</span></div></li>
+      <li><span></span><div><b>Телефон</b><a href="tel:+380671234567">+38 (067) 123-45-67</a></div></li>
+      <li><span></span><div><b>Графік</b><span>Пн–Сб 8:00–20:00, неділя вихідний</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Послуги</h4><ul><li><a href="#services">Діагностика</a></li><li><a href="#services">Заміна мастила</a></li><li><a href="#services">Ремонт двигуна</a></li><li><a href="#services">Ходова та гальма</a></li><li><a href="#services">Шиномонтаж</a></li></ul></div>
+      <div><h4>СТО</h4><ul><li><a href="#about">Про нас</a></li><li><a href="#process">Як ми працюємо</a></li><li><a href="#" data-open-booking>Онлайн-запис</a></li></ul></div>
+      <div><h4>Контакти</h4><ul><li><a href="tel:+380671234567">+38 (067) 123-45-67</a></li><li>просп. Оболонський, 12</li><li>Viber · Telegram</li></ul></div>
+      <div><h4>Графік</h4><ul><li>Пн–Пт 8:00–20:00</li><li>Сб 8:00–20:00</li><li>Нд вихідний</li></ul></div>
+    </div>
+    <div class="foot-mark">
+      <span class="wordmark">Автомайстер</span>
+      <span>© 2026 СТО «Автомайстер». Демо-сайт.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-line" href="tel:+380671234567">Подзвонити</a><button class="btn btn-solid" type="button" data-open-booking>Записатися</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+  const motion = !!window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const modal = document.getElementById('booking-modal');
+  const form = modal.querySelector('form');
+  const success = modal.querySelector('.success');
+  form.date.min = new Date().toISOString().slice(0, 10);
+
+  // shortcut: form only shows a success message, nothing is sent; wire to backend/Telegram later
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+
+  // every "Записатися" opens the modal; service tiles preselect their service
+  document.querySelectorAll('[data-open-booking]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    if (el.dataset.service) form.service.value = el.dataset.service;
+    modal.showModal();
+    if (motion) anime({ targets: modal, opacity: [0, 1], translateY: [16, 0], duration: 450, easing: 'easeOutCubic' });
+  }));
+  modal.querySelector('[data-close]').addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => { // next open starts with an empty form
+    form.reset(); form.style.display = '';
+    success.classList.remove('show');
+  });
+
+  // floating "Записатися" shows once the hero button has scrolled out of view
+  // (on phones the bottom call/book bar does the same job)
+  const floats = document.querySelectorAll('.book-float, .mbar');
+  new IntersectionObserver(([en]) => floats.forEach(f => f.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)))
+    .observe(document.querySelector('.hero-copy .btn'));
+  modal.addEventListener('click', e => { // click on backdrop closes; dialog padding also targets the dialog, so check bounds
+    const r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
+
+  // animations: quiet fades and slow image settles; skipped if anime.js failed to load or the user prefers reduced motion
+  if (motion) {
+    const ease = 'cubicBezier(.2, .7, .2, 1)';
+
+    // hero intro: photo settles, then header and copy rise in
+    anime.set('.hero > img', { scale: 1.08, opacity: 0 });
+    anime.set('header', { opacity: 0 });
+    anime.set('.hero-copy > *', { opacity: 0, translateY: 24 });
+    anime.timeline({ easing: ease })
+      .add({ targets: '.hero > img', scale: 1, opacity: 1, duration: 2600 })
+      .add({ targets: 'header', opacity: 1, duration: 900 }, 400)
+      .add({ targets: '.hero-copy > *', opacity: 1, translateY: 0, duration: 1100, delay: anime.stagger(120) }, 600);
+
+    // scroll reveals: elements entering the viewport together fade up in a short stagger
+    const fade = document.querySelectorAll('.band .wrap > div, .sec-head > *, .tile, .split .copy > :not(ul), .list li, .cols > div');
+    anime.set(fade, { opacity: 0, translateY: 24 });
+    const fadeIO = new IntersectionObserver(entries => {
+      const els = entries.filter(e => e.isIntersecting).map(e => e.target);
+      if (!els.length) return;
+      els.forEach(el => fadeIO.unobserve(el));
+      anime({ targets: els, opacity: 1, translateY: 0, duration: 1000, delay: anime.stagger(90), easing: ease });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    fade.forEach(el => fadeIO.observe(el));
+
+    // edge-bleed photos open like a curtain from the page edge, image settling inside
+    const pics = document.querySelectorAll('.split .pic');
+    pics.forEach(p => anime.set(p, { clipPath: p.closest('.rev') ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }));
+    anime.set('.split .pic img', { scale: 1.12 });
+    const picIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      picIO.unobserve(e.target);
+      anime({ targets: e.target, clipPath: 'inset(0% 0% 0% 0%)', duration: 1400, easing: 'easeInOutQuart' });
+      anime({ targets: e.target.querySelector('img'), scale: 1, duration: 2200, easing: ease });
+    }), { rootMargin: '0px 0px -15% 0px' });
+    pics.forEach(p => picIO.observe(p));
+  }
+</script>
+</body>
+</html>
