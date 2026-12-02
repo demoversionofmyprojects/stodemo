@@ -105,7 +105,19 @@
   .full { grid-column: 1 / -1; }
   label { display: grid; gap: 8px; font-size: 12px; line-height: 1.2; }
   input, select, textarea { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 0; background: var(--cream); color: var(--ink); font: 400 14px/1.5 var(--sans); appearance: none; -webkit-appearance: none; }
-  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23333'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+  /* custom dropdown (built in JS over a hidden native select) */
+  .dd { position: relative; }
+  .dd select { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .dd-btn { display: block; width: 100%; height: 48px; padding: 0 44px 0 16px; border: 1px solid var(--hair); border-radius: 0; background: var(--cream); color: var(--ink); font: 400 14px/46px var(--sans); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dd-btn::after { content: ""; position: absolute; right: 16px; top: 50%; width: 12px; height: 8px; margin-top: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23333'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat; transition: transform .25s ease-out; }
+  .dd-btn.placeholder { color: var(--muted); }
+  .dd-btn:focus-visible, .dd-btn[aria-expanded="true"] { outline: none; border-color: var(--ink); }
+  .dd-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .dd:has(select:user-invalid) .dd-btn { border-color: var(--amber); }
+  .dd-list { position: absolute; left: 0; right: 0; top: calc(100% - 1px); z-index: 5; margin: 0; padding: 4px 0; list-style: none; max-height: 264px; overflow-y: auto; background: var(--cream); border: 1px solid var(--ink); box-shadow: rgba(0,0,0,.02) 0 0 6px 0, rgba(0,0,0,.08) 0 2px 4px 0; }
+  .dd-list li { position: relative; padding: 11px 16px 11px 32px; font-size: 14px; line-height: 1.5; cursor: pointer; }
+  .dd-list li:hover, .dd-list li:focus { outline: none; background: var(--oat); }
+  .dd-list li[aria-selected="true"]::before { content: ""; position: absolute; left: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--ink); }
   textarea { height: 110px; padding: 13px 16px; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
   input:user-invalid, select:user-invalid { border-color: var(--amber); }
@@ -164,7 +176,7 @@
     .split .copy, .split.rev .copy { padding-top: 28px; }
     dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
     /* 16px stops iOS from zooming into fields on focus */
-    input, select, textarea { font-size: 16px; }
+    input, select, textarea, .dd-btn, .dd-list li { font-size: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -387,12 +399,14 @@
   document.querySelectorAll('[data-open-booking]').forEach(el => el.addEventListener('click', e => {
     e.preventDefault();
     if (el.dataset.service) form.service.value = el.dataset.service;
+    syncDropdowns();
     modal.showModal();
     if (motion) anime({ targets: modal, opacity: [0, 1], translateY: [16, 0], duration: 450, easing: 'easeOutCubic' });
   }));
   modal.querySelector('[data-close]').addEventListener('click', () => modal.close());
   modal.addEventListener('close', () => { // next open starts with an empty form
     form.reset(); form.style.display = '';
+    syncDropdowns();
     success.classList.remove('show');
   });
 
@@ -401,10 +415,81 @@
   const floats = document.querySelectorAll('.book-float, .mbar');
   new IntersectionObserver(([en]) => floats.forEach(f => f.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)))
     .observe(document.querySelector('.hero-copy .btn'));
-  modal.addEventListener('click', e => { // click on backdrop closes; dialog padding also targets the dialog, so check bounds
+  modal.addEventListener('click', e => { // click on backdrop closes; only clicks landing on the dialog element itself, so dropdowns and their options never count
+    if (e.target !== modal) return;
     const r = modal.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
   });
+
+  // site-styled dropdowns: the native <select> stays (hidden) for the value and validation, a button + list replaces its UI
+  const dropdowns = [...form.querySelectorAll('select')].map(sel => {
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    sel.before(wrap);
+    sel.tabIndex = -1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const list = document.createElement('ul');
+    list.className = 'dd-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    const items = [...sel.options].filter(o => o.value).map(o => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.tabIndex = -1;
+      li.textContent = o.text;
+      li.addEventListener('click', () => pick(o.value));
+      return li;
+    });
+    list.append(...items);
+    wrap.append(sel, btn, list);
+
+    const sync = () => {
+      btn.textContent = sel.selectedOptions[0]?.text || '';
+      btn.classList.toggle('placeholder', !sel.value);
+      items.forEach(li => li.setAttribute('aria-selected', li.textContent === sel.value));
+    };
+    const open = () => {
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      (items.find(li => li.textContent === sel.value) || items[0]).focus();
+      if (motion) anime({ targets: list, opacity: [0, 1], translateY: [-6, 0], duration: 220, easing: 'easeOutCubic' });
+    };
+    const close = (refocus) => {
+      if (list.hidden) return;
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus();
+    };
+    const pick = (value) => {
+      sel.value = value;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+      close(true);
+    };
+
+    btn.addEventListener('click', () => (list.hidden ? open() : close(true)));
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', e => {
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); items[i]?.click(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } // close the list, not the dialog
+      else if (e.key === 'Tab') close(false);
+    });
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(false); });
+    // clicking the label text should open our button, not focus the hidden native select
+    wrap.closest('label').addEventListener('click', e => { if (!wrap.contains(e.target)) { e.preventDefault(); btn.focus(); } });
+    sync();
+    return { sync, close };
+  });
+  const syncDropdowns = () => dropdowns.forEach(d => { d.sync(); d.close(false); });
 
   // animations: quiet fades and slow image settles; skipped if anime.js failed to load or the user prefers reduced motion
   if (motion) {
